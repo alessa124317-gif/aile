@@ -20,7 +20,7 @@
 body{min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));background:radial-gradient(80% 50% at 50% 0,#2d3f8f66,transparent)}
 main{width:min(420px,100%);display:grid;gap:16px;text-align:center;justify-items:center}img{width:104px;border-radius:24px}h1{font-size:28px;line-height:1.15}p{color:#b9b1c4}
 form{display:grid;gap:12px;width:100%;text-align:left}label{display:grid;gap:5px;font-weight:600}input{font-size:17px;padding:14px;border-radius:14px;border:1px solid #ffffff30;background:#1b1822;color:inherit;width:100%}button{font:700 18px/1 inherit;padding:17px;border:0;border-radius:99px;background:#ffd02e;color:#221a05}button.sec{background:#ffffff1f;color:inherit;font-size:16px;padding:13px 22px}button:disabled{opacity:.5}
-.barre{width:100%;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}.barre i{display:block;height:100%;width:0;background:#ffd02e;transition:width .2s}[hidden]{display:none!important}.err{color:#ff9aa8}
+.lien{color:#9ccbff;text-align:center;padding:10px;font-weight:600}.barre{width:100%;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}.barre i{display:block;height:100%;width:0;background:#ffd02e;transition:width .2s}[hidden]{display:none!important}.err{color:#ff9aa8}
 </style>
 </head>
 <body>
@@ -33,6 +33,7 @@ form{display:grid;gap:12px;width:100%;text-align:left}label{display:grid;gap:5px
 <label>Dépôt <input id="depot" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="compte/nom-du-depot" required></label>
 <label>Clé d'accès <input id="cle" type="password" autocomplete="off" required></label>
 <button>Connecter ce téléphone</button>
+<a class="lien" href="https://github.com/settings/personal-access-tokens/new?name=iPhone&amp;contents=write&amp;expires_in=365" target="_blank" rel="noopener noreferrer">Créer ma clé sur GitHub</a>
 <p>La clé reste sur ce téléphone. Elle n'est envoyée qu'à GitHub.</p>
 </form>
 <button class="sec" id="quand" hidden>Jouer sans mettre à jour</button>

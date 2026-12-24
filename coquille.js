@@ -4,7 +4,7 @@ const $=q=>document.querySelector(q),lit=k=>localStorage.getItem(k)||'',msg=(t,e
 const API=()=>lit('coq-api')||'https://api.github.com',JEU='jeu-v1',TYPES={js:'text/javascript',css:'text/css',html:'text/html;charset=utf-8',png:'image/png',webp:'image/webp',jpg:'image/jpeg',svg:'image/svg+xml'};
 const va=async(u,a='application/vnd.github+json')=>{const r=await fetch(`${API()}/repos/${lit('coq-depot')}${u}`,{cache:'no-store',headers:{Authorization:'Bearer '+lit('coq-cle'),Accept:a,'X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok){const e=Error(r.status);e.code=r.status;throw e}return r};
 const local=async()=>!!await (await caches.open(JEU)).match(new URL('jeu/index.html',location.href).href),ouvre=()=>location.replace('jeu/index.html');
-function connexion(t,e){msg(t,e);$('#f').hidden=false;$('#bar').hidden=$('#oubli').hidden=$('#quand').hidden=true;$('#depot').value=lit('coq-depot')}
+function connexion(t,e){msg(t,e);$('#f').hidden=false;$('#bar').hidden=$('#oubli').hidden=$('#quand').hidden=true;$('#depot').value=lit('coq-depot')||(/^[\w-]+\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/aile-dargent':'')}
 /* compare la liste des fichiers du dépôt avec ce qui est déjà ici, et ne télécharge que ce qui a changé. L'ancien jeu reste entier tant que tout n'est pas arrivé */
 async function maj(){const t=await (await va('/git/trees/main?recursive=1')).json();if(t.truncated)throw Error('liste incomplète');
  const l=t.tree.filter(x=>x.type==='blob'&&/^jeu\/([\w-]+\.(js|css|html)|img\/[\w./-]+)$/.test(x.path)&&!x.path.includes('..')),c=await caches.open(JEU),av=JSON.parse(lit('coq-liste')||'{}'),url=p=>new URL(p,location.href).href;if(!l.some(x=>x.path==='jeu/index.html'))throw Error('jeu introuvable');
