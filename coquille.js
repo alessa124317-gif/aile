@@ -1,0 +1,20 @@
+'use strict';
+/* Coquille publique : elle ne contient ni jeu, ni image, ni partie, ni clé. Elle télécharge le jeu depuis le dépôt privé, avec la clé tapée ici, puis l'ouvre. */
+const $=q=>document.querySelector(q),lit=k=>localStorage.getItem(k)||'',msg=(t,e)=>{$('#msg').textContent=t;$('#msg').className=e?'err':''};
+const API=()=>lit('coq-api')||'https://api.github.com',JEU='jeu-v1',TYPES={js:'text/javascript',css:'text/css',html:'text/html;charset=utf-8',png:'image/png',webp:'image/webp',jpg:'image/jpeg',svg:'image/svg+xml'};
+const va=async(u,a='application/vnd.github+json')=>{const r=await fetch(`${API()}/repos/${lit('coq-depot')}${u}`,{cache:'no-store',headers:{Authorization:'Bearer '+lit('coq-cle'),Accept:a,'X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok){const e=Error(r.status);e.code=r.status;throw e}return r};
+const local=async()=>!!await (await caches.open(JEU)).match(new URL('jeu/index.html',location.href).href),ouvre=()=>location.replace('jeu/index.html');
+function connexion(t,e){msg(t,e);$('#f').hidden=false;$('#bar').hidden=$('#oubli').hidden=$('#quand').hidden=true;$('#depot').value=lit('coq-depot')}
+/* compare la liste des fichiers du dépôt avec ce qui est déjà ici, et ne télécharge que ce qui a changé. L'ancien jeu reste entier tant que tout n'est pas arrivé */
+async function maj(){const t=await (await va('/git/trees/main?recursive=1')).json();if(t.truncated)throw Error('liste incomplète');
+ const l=t.tree.filter(x=>x.type==='blob'&&/^jeu\/([\w-]+\.(js|css|html)|img\/[\w./-]+)$/.test(x.path)&&!x.path.includes('..')),c=await caches.open(JEU),av=JSON.parse(lit('coq-liste')||'{}'),url=p=>new URL(p,location.href).href;if(!l.some(x=>x.path==='jeu/index.html'))throw Error('jeu introuvable');
+ const manque=[];for(const x of l)if(av[x.path]!==x.sha||!await c.match(url(x.path)))manque.push(x);let n=0;if(manque.length){msg(manque.length>40?'Téléchargement du jeu…':'Mise à jour du jeu…');$('#bar').hidden=false;const neuf=[],file=[...manque];
+  await Promise.all(Array.from({length:6},async()=>{while(file.length){const x=file.shift(),b=await (await va('/git/blobs/'+x.sha,'application/vnd.github.raw+json')).arrayBuffer();if(x.size!=null&&b.byteLength!==x.size)throw Error('fichier incomplet');neuf.push([x,b]);$('#bar i').style.width=++n/manque.length*100+'%'}}));
+  for(const [x,b] of neuf)await c.put(url(x.path),new Response(b,{headers:{'Content-Type':TYPES[x.path.split('.').pop()]||'application/octet-stream','Cache-Control':'no-cache'}}))}
+ const garde=new Set(l.map(x=>url(x.path)));for(const r of await c.keys())if(!garde.has(r.url))await c.delete(r);localStorage.setItem('coq-liste',JSON.stringify(Object.fromEntries(l.map(x=>[x.path,x.sha]))))}
+async function demarre(){if(!('serviceWorker'in navigator)||!window.caches)return msg("Ouvre cette page dans Safari, puis ajoute-la à l'écran d'accueil.",1);
+ await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;navigator.storage?.persist?.();if(!lit('coq-cle')||!lit('coq-depot'))return connexion('Connecte ce téléphone à ton dépôt privé. À faire une seule fois.');
+ const la=await local();let fini=false;if(la)setTimeout(()=>{if(!fini)$('#quand').hidden=false},4000);$('#quand').onclick=ouvre;
+ try{msg('Recherche de nouveautés…');await maj();fini=true;ouvre()}catch(e){fini=true;if(e.code===401||e.code===403||e.code===404)return connexion(e.code===404?'Dépôt introuvable avec cette clé.':'Clé refusée ou expirée.',1);if(la)return ouvre();msg('Connexion impossible pour le moment. Réessaie avec Internet.',1);$('#oubli').hidden=false}}
+$('#f').onsubmit=e=>{e.preventDefault();const d=$('#depot').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/?$/,'');if(!/^[\w.-]+\/[\w.-]+$/.test(d))return msg('Écris le dépôt comme ceci : compte/nom',1);localStorage.setItem('coq-depot',d);localStorage.setItem('coq-cle',$('#cle').value.trim());$('#cle').value='';$('#f').hidden=true;demarre()};
+$('#oubli').onclick=()=>connexion('Entre ta nouvelle clé.');demarre();

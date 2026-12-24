@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aile d'Argent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com">
+<title>Aile d'Argent</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#0c0a10;color:#f4f1f6;font:500 17px/1.5 -apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));background:radial-gradient(80% 50% at 50% 0,#2d3f8f66,transparent)}
+main{width:min(420px,100%);display:grid;gap:16px;text-align:center;justify-items:center}img{width:104px;border-radius:24px}h1{font-size:28px;line-height:1.15}p{color:#b9b1c4}
+form{display:grid;gap:12px;width:100%;text-align:left}label{display:grid;gap:5px;font-weight:600}input{font-size:17px;padding:14px;border-radius:14px;border:1px solid #ffffff30;background:#1b1822;color:inherit;width:100%}button{font:700 18px/1 inherit;padding:17px;border:0;border-radius:99px;background:#ffd02e;color:#221a05}button.sec{background:#ffffff1f;color:inherit;font-size:16px;padding:13px 22px}button:disabled{opacity:.5}
+.barre{width:100%;height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}.barre i{display:block;height:100%;width:0;background:#ffd02e;transition:width .2s}[hidden]{display:none!important}.err{color:#ff9aa8}
+</style>
+</head>
+<body>
+<main>
+<img src="icone-180.png" alt="">
+<h1>Aile d'Argent</h1>
+<p id="msg">Ouverture…</p>
+<div class="barre" id="bar" hidden><i></i></div>
+<form id="f" hidden>
+<label>Dépôt <input id="depot" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="compte/nom-du-depot" required></label>
+<label>Clé d'accès <input id="cle" type="password" autocomplete="off" required></label>
+<button>Connecter ce téléphone</button>
+<p>La clé reste sur ce téléphone. Elle n'est envoyée qu'à GitHub.</p>
+</form>
+<button class="sec" id="quand" hidden>Jouer sans mettre à jour</button>
+<button class="sec" id="oubli" hidden>Changer de clé</button>
+</main>
+<script src="coquille.js"></script>
+</body>
+</html>
